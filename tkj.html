@@ -25,7 +25,7 @@
             line-height: 1.5;
         }
 
-        /* PENGENALAN ATP */
+        /* PENGENALAN TKJ */
         .atp-intro {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
@@ -92,75 +92,6 @@
         .kompetensi-card p {
             color: var(--paragraph-color);
             line-height: 1.7;
-        }
-
-        /* GALERI DOKUMENTASI */
-        .atp-gallery {
-            margin-top: 45px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .gallery-placeholder {
-            min-height: 180px;
-            background: var(--soft-bg);
-            border: 2px dashed var(--border-color);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-            gap: 10px;
-        }
-
-        .gallery-placeholder span {
-            font-size: 30px;
-        }
-
-        .gallery-placeholder h3 {
-            color: var(--heading-color);
-            font-size: 16px;
-        }
-
-        .gallery-placeholder p {
-            color: var(--paragraph-color);
-            font-size: 13px;
-        }
-
-        .gallery-note {
-            margin-top: 15px;
-            color: var(--paragraph-color);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 700px) {
-            .atp-section {
-                width: 90%;
-            }
-
-            .atp-intro {
-                grid-template-columns: 1fr;
-            }
-
-            .atp-intro img {
-                height: 210px;
-            }
-
-            .kompetensi-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         /* TENAGA PENDIDIK JURUSAN */
@@ -243,6 +174,92 @@
             font-size: 14px;
         }
 
+        /* GALERI DOKUMENTASI */
+        .atp-gallery {
+            margin-top: 45px;
+        }
+
+        .atp-gallery h2 {
+            color: var(--heading-color, #173747);
+            margin-bottom: 22px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+        }
+
+        .gallery-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: contain;
+            background: var(--soft-bg);
+        }
+
+        .gallery-caption {
+            padding: 13px;
+            text-align: center;
+        }
+
+        .gallery-caption h3 {
+            color: var(--heading-color);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .gallery-note {
+            margin-top: 15px;
+            color: var(--paragraph-color);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .atp-section {
+                width: 90%;
+            }
+
+            .atp-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .atp-intro img {
+                height: 210px;
+            }
+
+            .kompetensi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -271,7 +288,9 @@
 
     <main class="atp-section">
 
-        <h2 class="atp-title">Teknik Komputer dan Jaringan (TKJ)</h2>
+        <h2 class="atp-title">
+            Teknik Komputer dan Jaringan (TKJ)
+        </h2>
 
         <!-- PENGENALAN TKJ -->
         <section class="atp-intro">
@@ -338,10 +357,9 @@
                 </div>
 
             </div>
-
         </section>
 
-    
+        <!-- TENAGA PENDIDIK -->
         <section class="tenaga-jurusan">
 
             <h2>Tenaga Pendidik Jurusan</h2>
@@ -351,17 +369,16 @@
                 dan pembelajaran program keahlian.
             </p>
 
-       
+            <!-- KEPALA PROGRAM KEAHLIAN -->
             <div class="tenaga-kaprog">
 
                 <div class="tenaga-card">
 
                     <div class="tenaga-foto">
-                        <img src="image/kaprog-tkj.jpg"
-                             alt="Ismiatin, S.Kom.">
+                        Foto Kaprog
                     </div>
 
-                    <h3>Ismiatin, S.Kom.</h3>
+                    <h3>Ismiatin S.Kom</h3>
 
                     <p>Kepala Program Keahlian</p>
 
@@ -369,7 +386,7 @@
 
             </div>
 
-       
+            <!-- GURU PRODUKTIF -->
             <h2>Guru Produktif</h2>
 
             <div class="tenaga-grid">
@@ -377,11 +394,10 @@
                 <div class="tenaga-card">
 
                     <div class="tenaga-foto">
-                        <img src="image/foto-guru-produktif-tkj.jpg"
-                             alt="I Komang Mudiada, S.Kom., M.M.">
+                        Foto Guru
                     </div>
 
-                    <h3>I Komang Mudiada, S.Kom., M.M</h3>
+                    <h3>I Komang Mudiada S.Kom</h3>
 
                     <p>Guru Produktif</p>
 
@@ -391,35 +407,63 @@
 
         </section>
 
-        <!-- GALERI DOKUMENTASI -->
+        <!-- GALERI DOKUMENTASI TKJ -->
         <section class="atp-gallery">
 
             <h2>Galeri Dokumentasi</h2>
 
             <div class="gallery-grid">
 
-                <div class="gallery-placeholder">
-                    <span>📷</span>
-                    <h3>Dokumentasi TKJ</h3>
-                    <p>Foto kegiatan program keahlian TKJ.</p>
+                <div class="gallery-card">
+                    <img src="image/dokumentasi-tkj-1.jpg"
+                         alt="Dokumentasi kegiatan TKJ 1">
+
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Kegiatan TKJ</h3>
+                    </div>
                 </div>
 
-                <div class="gallery-placeholder">
-                    <span>📷</span>
-                    <h3>Praktik Komputer</h3>
-                    <p>Dokumentasi kegiatan praktik komputer.</p>
+                <div class="gallery-card">
+                    <img src="image/dokumentasi-tkj-2.jpg"
+                         alt="Dokumentasi kegiatan TKJ 2">
+
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Kegiatan TKJ</h3>
+                    </div>
                 </div>
 
-                <div class="gallery-placeholder">
-                    <span>📷</span>
-                    <h3>Praktik Jaringan</h3>
-                    <p>Dokumentasi kegiatan praktik jaringan komputer.</p>
+                <div class="gallery-card">
+                    <img src="image/dokumentasi-tkj-3.jpg"
+                         alt="Dokumentasi kegiatan TKJ 3">
+
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Kegiatan TKJ</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="image/dokumentasi-tkj-4.jpg"
+                         alt="Dokumentasi kegiatan TKJ 4">
+
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Kegiatan TKJ</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="image/dokumentasi-tkj-5.jpg"
+                         alt="Dokumentasi kegiatan TKJ 5">
+
+                    <div class="gallery-caption">
+                        <h3>Dokumentasi Kegiatan TKJ</h3>
+                    </div>
                 </div>
 
             </div>
 
             <p class="gallery-note">
-                Dokumentasi kegiatan akan ditambahkan setelah tersedia.
+                Dokumentasi kegiatan peserta didik pada program
+                keahlian Teknik Komputer dan Jaringan (TKJ).
             </p>
 
         </section>
