@@ -632,4 +632,75 @@ body {
     }
 }
 
+    .search-form input[type="search"] {
+        background-color: #ffffff !important;
+        color: #173747 !important;
+        -webkit-text-fill-color: #173747 !important;
+    }
+
+    .search-form input[type="search"]::placeholder {
+        color: #777777 !important;
+        opacity: 1;
+    }
+
+    /* =====================================
+   PERBAIKAN PENCARIAN DAN MODE MALAM
+   ===================================== */
+
+/* Kolom pencarian agar tulisan terbaca */
+header .search-form input[type="search"] {
+    background-color: #ffffff !important;
+    color: #173747 !important;
+    -webkit-text-fill-color: #173747 !important;
+    opacity: 1;
+}
+
+header .search-form input[type="search"]::placeholder {
+    color: #777777 !important;
+    opacity: 1;
+}
+
+/* Tampilan khusus HP */
+@media screen and (max-width: 700px) {
+
+    header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 45px;
+        align-items: center;
+        gap: 18px 10px;
+    }
+
+    .header-logo,
+    .main-nav {
+        grid-column: 1 / -1;
+    }
+
+    .search-form {
+        grid-column: 1;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .search-form input[type="search"] {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .search-form button {
+        flex-shrink: 0;
+    }
+
+    .theme-toggle {
+        grid-column: 2;
+        justify-self: end;
+        align-self: center;
+    }
+}
+
 
