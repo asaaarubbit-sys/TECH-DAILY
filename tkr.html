@@ -147,24 +147,18 @@
             box-shadow: 0 5px 14px rgba(0,0,0,0.12);
         }
 
-        .tenaga-foto {
-            width: 130px;
-            height: 150px;
+        /* IKON TENAGA PENDIDIK - DISESUAIKAN DENGAN BR */
+        .tenaga-icon {
+            width: 76px;
+            height: 76px;
             margin: 0 auto 15px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
+            border-radius: 50%;
             background: var(--soft-bg);
+            border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            color: var(--paragraph-color);
-        }
-
-        .tenaga-foto img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            font-size: 38px;
         }
 
         .tenaga-card h3 {
@@ -452,9 +446,7 @@
 
                     <div class="tenaga-card">
 
-                        <div class="tenaga-foto">
-                            Foto Kaprog
-                        </div>
+                        <div class="tenaga-icon" aria-hidden="true">👨‍🏫</div>
 
                         <h3>Dian Adibowo, S.T.</h3>
 
@@ -466,11 +458,10 @@
 
                 <div class="tenaga-grid">
 
+                    <!-- GURU PRODUKTIF -->
                     <div class="tenaga-card">
 
-                        <div class="tenaga-foto">
-                            Foto Guru
-                        </div>
+                        <div class="tenaga-icon" aria-hidden="true">👨‍🏫</div>
 
                         <h3>Muhammad Sauqillah, S.T.</h3>
 
@@ -478,11 +469,10 @@
 
                     </div>
 
+                    <!-- JURU BENGKEL -->
                     <div class="tenaga-card">
 
-                        <div class="tenaga-foto">
-                            Foto Juru Bengkel
-                        </div>
+                        <div class="tenaga-icon" aria-hidden="true">👨‍🔧</div>
 
                         <h3>Fajar</h3>
 
@@ -570,7 +560,6 @@
                     <h3>Kegiatan Belajar-Mengajar</h3>
 
                     <div class="dokumentasi-grid">
-
 
                         <div class="dokumentasi-card foto-landscape">
                             <img src="image/pembelajaran-tkr-1.jpg"
