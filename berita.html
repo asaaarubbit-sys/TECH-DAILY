@@ -104,6 +104,35 @@
             font-size: 14px;
         }
 
+        /* GALERI DOKUMENTASI */
+
+        .berita-galeri {
+            margin: 25px 0 10px;
+        }
+
+        .berita-galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .berita-galeri-grid img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background-color: var(--soft-bg);
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* Foto ketiga berada di tengah */
+
+        .berita-galeri-grid img:nth-child(3) {
+            grid-column: 1 / -1;
+            width: calc(50% - 9px);
+            justify-self: center;
+        }
+
         @media (max-width: 700px) {
             .berita-grid {
                 grid-template-columns: 1fr;
@@ -117,6 +146,17 @@
 
             .berita-content {
                 min-height: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .berita-galeri-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .berita-galeri-grid img:nth-child(3) {
+                grid-column: auto;
+                width: 100%;
             }
         }
     </style>
@@ -228,6 +268,23 @@
                                 kegiatan dilanjutkan dengan pembagian
                                 hadiah kepada para pemenang pada sore hari.
                             </p>
+
+                            <!-- GALERI DOKUMENTASI HARI PAHLAWAN -->
+
+                            <div class="berita-galeri">
+                                <div class="berita-galeri-grid">
+
+                                    <img src="image/lomba-hari-pahlawan-1.jpg"
+                                         alt="Dokumentasi perlombaan Hari Pahlawan 1">
+
+                                    <img src="image/lomba-hari-pahlawan-2.jpg"
+                                         alt="Dokumentasi perlombaan Hari Pahlawan 2">
+
+                                    <img src="image/lomba-hari-pahlawan-3.jpg"
+                                         alt="Dokumentasi perlombaan Hari Pahlawan 3">
+
+                                </div>
+                            </div>
 
                         </details>
 
