@@ -1,29 +1,78 @@
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Kontak Sekolah - TECH DAILY</title>
+
     <link rel="stylesheet" href="css/style.css">
 
     <style>
+        /* KONTEN HALAMAN KONTAK */
+        .contact-page {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .contact-title {
+            color: var(--heading-color, #173747);
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 30px;
+        }
 
         .contact-intro {
             text-align: center;
             max-width: 750px;
-            margin: 0 auto 30px;
+            margin: 0 auto 40px;
             line-height: 1.7;
             color: var(--paragraph-color);
         }
 
+        /* BAGIAN KONTAK */
+        .contact-section {
+            margin-bottom: 40px;
+        }
+
+        .contact-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .contact-section-heading h3 {
+            color: var(--heading-color);
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .contact-section-number {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #28746f;
+            color: white;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        /* KARTU INFORMASI KONTAK */
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
         .contact-card {
+            min-width: 0;
             background-color: var(--soft-bg);
             border: 1px solid var(--border-color);
             border-radius: 10px;
@@ -46,16 +95,21 @@
             font-size: 23px;
         }
 
+        .contact-info {
+            min-width: 0;
+        }
+
         .contact-info h4 {
             font-family: Georgia, serif;
             color: var(--heading-color);
-            margin-bottom: 8px;
+            margin: 0 0 8px;
             font-size: 18px;
         }
 
         .contact-info p {
             color: var(--text-color);
-            line-height: 1.6;
+            line-height: 1.7;
+            margin: 0;
             overflow-wrap: anywhere;
         }
 
@@ -63,6 +117,7 @@
             color: var(--heading-color);
             font-weight: bold;
             text-decoration: none;
+            overflow-wrap: anywhere;
         }
 
         .contact-info a:hover {
@@ -70,19 +125,19 @@
             text-decoration: underline;
         }
 
-        /* GOOGLE MAPS */
+        /* LOKASI SEKOLAH */
         .maps-box {
             background-color: var(--soft-bg);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 25px;
+            padding: 28px;
             text-align: center;
         }
 
         .maps-box p {
             color: var(--paragraph-color);
-            line-height: 1.6;
-            margin-bottom: 18px;
+            line-height: 1.7;
+            margin: 0 0 20px;
         }
 
         .maps-button {
@@ -101,18 +156,26 @@
             transform: translateY(-2px);
         }
 
+        /* DESKRIPSI MEDIA SOSIAL */
+        .contact-description {
+            color: var(--paragraph-color);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
         /* MEDIA SOSIAL */
         .social-list {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 15px;
         }
 
         .social-item {
+            min-width: 0;
             background-color: var(--soft-bg);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 20px 12px;
+            padding: 22px 15px;
             text-align: center;
             text-decoration: none;
             color: var(--text-color);
@@ -133,12 +196,13 @@
         .social-item h4 {
             color: var(--heading-color);
             font-family: Georgia, serif;
-            margin-bottom: 5px;
+            margin: 0 0 7px;
         }
 
         .social-item p {
             font-size: 13px;
             overflow-wrap: anywhere;
+            margin: 0;
         }
 
         /* FORMULIR PESAN */
@@ -146,6 +210,10 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
+            background-color: var(--soft-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
         }
 
         .form-group {
@@ -161,6 +229,7 @@
 
         .form-group input,
         .form-group textarea {
+            box-sizing: border-box;
             width: 100%;
             padding: 12px;
             border: 1px solid var(--border-color);
@@ -183,11 +252,12 @@
         }
 
         .send-button {
+            align-self: flex-start;
             background-color: #28746f;
             color: white;
             border: none;
             border-radius: 7px;
-            padding: 13px 20px;
+            padding: 13px 24px;
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
@@ -202,9 +272,20 @@
             color: var(--paragraph-color);
             font-size: 13px;
             line-height: 1.6;
+            margin: 0;
         }
 
-        @media (max-width: 600px) {
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .contact-page {
+                width: 90%;
+                margin: 30px auto;
+            }
+
+            .contact-title {
+                font-size: 25px;
+            }
+
             .contact-grid {
                 grid-template-columns: 1fr;
             }
@@ -216,14 +297,24 @@
             .contact-card {
                 padding: 18px;
             }
+
+            .contact-form {
+                padding: 18px;
+            }
+
+            .contact-section-heading h3 {
+                font-size: 19px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header>
         <div class="header-logo">
+
             <img src="image/Logo sekolah.jpg"
                  alt="Logo SMK Negeri 1 Kusan Hulu">
 
@@ -231,6 +322,7 @@
                 <h1>SMK Negeri 1 Kusan Hulu</h1>
                 <p>Website Informasi Sekolah</p>
             </div>
+
         </div>
 
         <nav class="main-nav">
@@ -243,10 +335,12 @@
         </nav>
     </header>
 
+    <!-- KONTEN UTAMA -->
     <main>
-        <section class="menu-section">
 
-            <h2>Hubungi Kami</h2>
+        <section class="contact-page">
+
+            <h2 class="contact-title">Hubungi Kami</h2>
 
             <p class="contact-intro">
                 Selamat datang di halaman kontak SMK Negeri 1 Kusan Hulu.
@@ -255,19 +349,22 @@
             </p>
 
             <!-- 01. INFORMASI KONTAK -->
-            <div class="menu-item">
+            <section class="contact-section">
 
-                <div class="section-heading">
-                    <span class="section-number">01</span>
+                <div class="contact-section-heading">
+                    <span class="contact-section-number">01</span>
                     <h3>Informasi Kontak</h3>
                 </div>
 
                 <div class="contact-grid">
 
                     <div class="contact-card">
-                        <div class="contact-icon">📍</div>
+
+                        <div class="contact-icon" aria-hidden="true">📍</div>
+
                         <div class="contact-info">
                             <h4>Alamat Sekolah</h4>
+
                             <p>
                                 Jl. Valgosons No. KM. 12,
                                 RT. 01 / RW. 01, Desa Wonorejo,
@@ -276,44 +373,55 @@
                                 Kalimantan Selatan 72272.
                             </p>
                         </div>
+
                     </div>
 
                     <div class="contact-card">
-                        <div class="contact-icon">☎</div>
+
+                        <div class="contact-icon" aria-hidden="true">☎</div>
+
                         <div class="contact-info">
                             <h4>Nomor Telepon</h4>
+
                             <p>
                                 <a href="tel:08125176997">
                                     08125176997
                                 </a>
                             </p>
                         </div>
+
                     </div>
 
                     <div class="contact-card">
-                        <div class="contact-icon">✉</div>
+
+                        <div class="contact-icon" aria-hidden="true">✉</div>
+
                         <div class="contact-info">
                             <h4>Email Sekolah</h4>
+
                             <p>
                                 <a href="mailto:smknegerikusanhulu@gmail.com">
                                     smknegerikusanhulu@gmail.com
                                 </a>
                             </p>
                         </div>
+
                     </div>
 
                 </div>
-            </div>
+
+            </section>
 
             <!-- 02. LOKASI SEKOLAH -->
-            <div class="menu-item">
+            <section class="contact-section">
 
-                <div class="section-heading">
-                    <span class="section-number">02</span>
+                <div class="contact-section-heading">
+                    <span class="contact-section-number">02</span>
                     <h3>Lokasi Sekolah</h3>
                 </div>
 
                 <div class="maps-box">
+
                     <p>
                         Untuk mengetahui lokasi SMK Negeri 1 Kusan Hulu
                         secara lebih lengkap, silakan kunjungi lokasi
@@ -327,19 +435,20 @@
                         class="maps-button">
                         📍 Lihat Lokasi di Google Maps
                     </a>
+
                 </div>
 
-            </div>
+            </section>
 
             <!-- 03. MEDIA SOSIAL -->
-            <div class="menu-item">
+            <section class="contact-section">
 
-                <div class="section-heading">
-                    <span class="section-number">03</span>
+                <div class="contact-section-heading">
+                    <span class="contact-section-number">03</span>
                     <h3>Media Sosial Sekolah</h3>
                 </div>
 
-                <p class="identity-description">
+                <p class="contact-description">
                     Ikuti media sosial SMK Negeri 1 Kusan Hulu
                     untuk mendapatkan informasi dan dokumentasi
                     berbagai kegiatan sekolah.
@@ -352,9 +461,11 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         class="social-item">
-                        <span>📷</span>
+
+                        <span aria-hidden="true">📷</span>
                         <h4>Instagram</h4>
                         <p>@smkn1kusanhulu</p>
+
                     </a>
 
                     <a
@@ -362,9 +473,11 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         class="social-item">
-                        <span>▶</span>
+
+                        <span aria-hidden="true">▶</span>
                         <h4>YouTube</h4>
                         <p>SMK Negeri 1 Kusan Hulu</p>
+
                     </a>
 
                     <a
@@ -372,23 +485,26 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         class="social-item">
-                        <span>f</span>
+
+                        <span aria-hidden="true">f</span>
                         <h4>Facebook</h4>
                         <p>SMKN 1 Kusan Hulu</p>
+
                     </a>
 
                 </div>
-            </div>
+
+            </section>
 
             <!-- 04. FORMULIR PESAN -->
-            <div class="menu-item">
+            <section class="contact-section">
 
-                <div class="section-heading">
-                    <span class="section-number">04</span>
+                <div class="contact-section-heading">
+                    <span class="contact-section-number">04</span>
                     <h3>Kirim Pesan</h3>
                 </div>
 
-                <p class="identity-description">
+                <p class="contact-description">
                     Silakan isi formulir berikut untuk menyampaikan
                     pertanyaan atau pesan kepada pihak sekolah.
                 </p>
@@ -396,32 +512,41 @@
                 <form class="contact-form" id="contactForm">
 
                     <div class="form-group">
+
                         <label for="nama">Nama Lengkap</label>
+
                         <input
                             type="text"
                             id="nama"
                             name="nama"
                             placeholder="Masukkan nama lengkap"
                             required>
+
                     </div>
 
                     <div class="form-group">
+
                         <label for="email">Alamat Email</label>
+
                         <input
                             type="email"
                             id="email"
                             name="email"
                             placeholder="Masukkan alamat email"
                             required>
+
                     </div>
 
                     <div class="form-group">
+
                         <label for="pesan">Pesan</label>
+
                         <textarea
                             id="pesan"
                             name="pesan"
                             placeholder="Tuliskan pesan atau pertanyaan..."
                             required></textarea>
+
                     </div>
 
                     <button type="submit" class="send-button">
@@ -435,29 +560,34 @@
 
                 </form>
 
-            </div>
+            </section>
 
         </section>
+
     </main>
 
+    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 TECH DAILY - Four Teams</p>
         <p>SMK Negeri 1 Kusan Hulu</p>
     </footer>
 
+    <!-- JAVASCRIPT FORMULIR -->
     <script>
-
-        
         document.getElementById("contactForm").addEventListener("submit", function(event) {
+
             event.preventDefault();
 
             const nama = document.getElementById("nama").value.trim();
             const email = document.getElementById("email").value.trim();
             const pesan = document.getElementById("pesan").value.trim();
 
-           const tujuan = "smknegerikusanhulu@gmail.com";
+            const tujuan = "smknegerikusanhulu@gmail.com";
 
-            const subjek = encodeURIComponent("Pesan dari Pengunjung Website");
+            const subjek = encodeURIComponent(
+                "Pesan dari Pengunjung Website"
+            );
+
             const isi = encodeURIComponent(
                 "Nama: " + nama +
                 "\nEmail: " + email +
@@ -468,6 +598,7 @@
                 "mailto:" + tujuan +
                 "?subject=" + subjek +
                 "&body=" + isi;
+
         });
     </script>
 
